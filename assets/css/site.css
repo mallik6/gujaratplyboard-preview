@@ -276,6 +276,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 .grid { display: grid; gap: clamp(16px, 2vw, 24px); }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+@media (min-width: 980px) { .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .split { display: grid; gap: clamp(32px, 5vw, 64px); align-items: start; }
 @media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .split--text-wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
@@ -291,6 +292,8 @@ a.card:hover, .card--link:hover { text-decoration: none; transform: translateY(-
 .card__media { position: relative; overflow: hidden; background: var(--bg-3); }
 .card__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s var(--ease); }
 .card__media--tall img { aspect-ratio: 3 / 4; object-fit: contain; background: var(--wood); }
+/* a portrait door shown inside the same 4:3 tile as its neighbours, so a mixed row stays level */
+.card__media--contain img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--wood); }
 a.card:hover .card__media img, .card--link:hover .card__media img { transform: scale(1.04); }
 .card__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card__kicker { font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }

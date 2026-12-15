@@ -1,0 +1,617 @@
+{
+ "hero": {
+  "hero-showroom": {
+   "w": 940,
+   "h": 450
+  },
+  "press-machine": {
+   "w": 990,
+   "h": 446
+  },
+  "cnc-router": {
+   "w": 990,
+   "h": 446
+  },
+  "certifications": {
+   "w": 991,
+   "h": 436
+  },
+  "honeycomb-diagram": {
+   "w": 1300,
+   "h": 300
+  },
+  "flushdoor-construction": {
+   "w": 683,
+   "h": 510
+  },
+  "boards-interior": {
+   "w": 940,
+   "h": 450
+  },
+  "kitchen": {
+   "w": 940,
+   "h": 450
+  },
+  "doors-room": {
+   "w": 990,
+   "h": 443
+  }
+ },
+ "product": {
+  "plywood": {
+   "w": 1600,
+   "h": 861
+  },
+  "block-board": {
+   "w": 1600,
+   "h": 862
+  },
+  "particle-board": {
+   "w": 1600,
+   "h": 862
+  }
+ },
+ "gallery": {
+  "plywood": [
+   {
+    "file": "plywood-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "plywood-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "plywood-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "plywood-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "plywood-5",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "block-board": [
+   {
+    "file": "block-board-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "block-board-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "block-board-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "block-board-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "block-board-5",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "block-board-6",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "particle-board": [
+   {
+    "file": "particle-board-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "particle-board-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "particle-board-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "particle-board-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "particle-board-5",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "flush-door": [
+   {
+    "file": "flush-door-1",
+    "w": 1280,
+    "h": 587
+   },
+   {
+    "file": "flush-door-2",
+    "w": 1280,
+    "h": 587
+   },
+   {
+    "file": "flush-door-3",
+    "w": 1280,
+    "h": 587
+   },
+   {
+    "file": "flush-door-4",
+    "w": 1280,
+    "h": 587
+   },
+   {
+    "file": "flush-door-5",
+    "w": 1280,
+    "h": 587
+   }
+  ],
+  "membrane-door": [
+   {
+    "file": "membrane-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "membrane-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "membrane-door-3",
+    "w": 1280,
+    "h": 587
+   },
+   {
+    "file": "membrane-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "membrane-door-5",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "moulded-door": [
+   {
+    "file": "moulded-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "moulded-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "moulded-door-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "moulded-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "moulded-door-5",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "moulded-door-6",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "laminated-door": [
+   {
+    "file": "laminated-door-1",
+    "w": 1280,
+    "h": 1922
+   },
+   {
+    "file": "laminated-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "laminated-door-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "laminated-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "laminated-door-5",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "laminated-door-6",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "decorative-door": [
+   {
+    "file": "decorative-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "decorative-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "decorative-door-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "decorative-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "decorative-door-5",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "frp-door": [
+   {
+    "file": "frp-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frp-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frp-door-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frp-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frp-door-5",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "frd-door": [
+   {
+    "file": "frd-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frd-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "frd-door-3",
+    "w": 1280,
+    "h": 586
+   }
+  ],
+  "honeycomb-door": [
+   {
+    "file": "honeycomb-door-1",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "honeycomb-door-2",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "honeycomb-door-3",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "honeycomb-door-4",
+    "w": 1280,
+    "h": 586
+   },
+   {
+    "file": "honeycomb-door-5",
+    "w": 1280,
+    "h": 586
+   }
+  ]
+ },
+ "catalogue": {
+  "gpmd": [
+   {
+    "code": "GPMD-01",
+    "slug": "gpmd-01",
+    "w": 700,
+    "h": 1661
+   },
+   {
+    "code": "GPMD-02",
+    "slug": "gpmd-02",
+    "w": 700,
+    "h": 1655
+   },
+   {
+    "code": "GPMD-03",
+    "slug": "gpmd-03",
+    "w": 700,
+    "h": 1655
+   },
+   {
+    "code": "GPMD-04",
+    "slug": "gpmd-04",
+    "w": 700,
+    "h": 1669
+   },
+   {
+    "code": "GPMD-05",
+    "slug": "gpmd-05",
+    "w": 700,
+    "h": 1669
+   },
+   {
+    "code": "GPMD-07",
+    "slug": "gpmd-07",
+    "w": 700,
+    "h": 1550
+   },
+   {
+    "code": "GPMD-08",
+    "slug": "gpmd-08",
+    "w": 700,
+    "h": 1550
+   },
+   {
+    "code": "GPMD-09",
+    "slug": "gpmd-09",
+    "w": 700,
+    "h": 1550
+   },
+   {
+    "code": "GPMD-10",
+    "slug": "gpmd-10",
+    "w": 700,
+    "h": 1550
+   },
+   {
+    "code": "GPMD-11",
+    "slug": "gpmd-11",
+    "w": 700,
+    "h": 1550
+   },
+   {
+    "code": "GPMD-12",
+    "slug": "gpmd-12",
+    "w": 700,
+    "h": 1549
+   },
+   {
+    "code": "GPMD-13",
+    "slug": "gpmd-13",
+    "w": 700,
+    "h": 1549
+   },
+   {
+    "code": "GPMD-14",
+    "slug": "gpmd-14",
+    "w": 700,
+    "h": 1545
+   },
+   {
+    "code": "GPMD-15",
+    "slug": "gpmd-15",
+    "w": 700,
+    "h": 1549
+   },
+   {
+    "code": "GPMD-16",
+    "slug": "gpmd-16",
+    "w": 700,
+    "h": 1549
+   },
+   {
+    "code": "GPMD-17",
+    "slug": "gpmd-17",
+    "w": 700,
+    "h": 1557
+   },
+   {
+    "code": "GPMD-18",
+    "slug": "gpmd-18",
+    "w": 700,
+    "h": 1549
+   }
+  ],
+  "gpmmd": [
+   {
+    "code": "GPMMD-01",
+    "slug": "gpmmd-01",
+    "w": 700,
+    "h": 1523
+   },
+   {
+    "code": "GPMMD-02",
+    "slug": "gpmmd-02",
+    "w": 700,
+    "h": 1523
+   },
+   {
+    "code": "GPMMD-07",
+    "slug": "gpmmd-07",
+    "w": 700,
+    "h": 1526
+   },
+   {
+    "code": "GPMMD-08",
+    "slug": "gpmmd-08",
+    "w": 700,
+    "h": 1523
+   },
+   {
+    "code": "GPMMD-09",
+    "slug": "gpmmd-09",
+    "w": 700,
+    "h": 1523
+   },
+   {
+    "code": "GPMMD-10",
+    "slug": "gpmmd-10",
+    "w": 700,
+    "h": 1527
+   },
+   {
+    "code": "GPMMD-11",
+    "slug": "gpmmd-11",
+    "w": 700,
+    "h": 1517
+   },
+   {
+    "code": "GPMMD-12",
+    "slug": "gpmmd-12",
+    "w": 700,
+    "h": 1517
+   },
+   {
+    "code": "GPMMD-13",
+    "slug": "gpmmd-13",
+    "w": 700,
+    "h": 1517
+   },
+   {
+    "code": "GPMMD-14",
+    "slug": "gpmmd-14",
+    "w": 700,
+    "h": 1517
+   },
+   {
+    "code": "GPMMD-15",
+    "slug": "gpmmd-15",
+    "w": 700,
+    "h": 1519
+   },
+   {
+    "code": "GPMMD-17",
+    "slug": "gpmmd-17",
+    "w": 700,
+    "h": 1519
+   },
+   {
+    "code": "GPMMD-18",
+    "slug": "gpmmd-18",
+    "w": 700,
+    "h": 1519
+   },
+   {
+    "code": "GPMMD-20",
+    "slug": "gpmmd-20",
+    "w": 700,
+    "h": 1519
+   },
+   {
+    "code": "GPMMD-21",
+    "slug": "gpmmd-21",
+    "w": 700,
+    "h": 1519
+   },
+   {
+    "code": "GPMMD-22",
+    "slug": "gpmmd-22",
+    "w": 700,
+    "h": 1500
+   },
+   {
+    "code": "GPMMD-23",
+    "slug": "gpmmd-23",
+    "w": 700,
+    "h": 1500
+   },
+   {
+    "code": "GPMMD-24",
+    "slug": "gpmmd-24",
+    "w": 700,
+    "h": 1500
+   },
+   {
+    "code": "GPMMD-25",
+    "slug": "gpmmd-25",
+    "w": 700,
+    "h": 1500
+   },
+   {
+    "code": "GPMMD-26",
+    "slug": "gpmmd-26",
+    "w": 700,
+    "h": 1500
+   },
+   {
+    "code": "GPMMD-27",
+    "slug": "gpmmd-27",
+    "w": 700,
+    "h": 1490
+   },
+   {
+    "code": "GPMMD-28",
+    "slug": "gpmmd-28",
+    "w": 700,
+    "h": 1513
+   },
+   {
+    "code": "GPMMD-29",
+    "slug": "gpmmd-29",
+    "w": 700,
+    "h": 1513
+   },
+   {
+    "code": "GPMMD-30",
+    "slug": "gpmmd-30",
+    "w": 700,
+    "h": 1513
+   },
+   {
+    "code": "GPMMD-31",
+    "slug": "gpmmd-31",
+    "w": 700,
+    "h": 1513
+   }
+  ]
+ },
+ "misc": {}
+}

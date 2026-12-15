@@ -24,9 +24,10 @@
   --wood: #f6f1e8;
 
   --wrap: 1240px;
-  --r-sm: 6px;
-  --r: 10px;
-  --r-lg: 16px;
+  --r-sm: 10px;   /* inputs, small controls */
+  --r: 16px;      /* cards, panels, media frames */
+  --r-lg: 24px;   /* large frames, form cards */
+  --r-btn: 100px; /* buttons are pills */
   --shadow-1: 0 1px 2px rgba(16, 19, 28, .06), 0 2px 8px rgba(16, 19, 28, .04);
   --shadow-2: 0 4px 12px rgba(16, 19, 28, .08), 0 12px 32px rgba(16, 19, 28, .07);
   --shadow-3: 0 18px 50px rgba(16, 19, 28, .16);
@@ -67,7 +68,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 
 .skip {
   position: fixed; top: 8px; left: 8px; z-index: 200;
-  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--r-sm);
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--r-btn);
   transform: translateY(-200%); transition: transform .18s var(--ease);
 }
 .skip:focus { transform: none; text-decoration: none; }
@@ -75,8 +76,8 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
 @media (max-width: 640px) { .wrap { width: min(100% - 32px, var(--wrap)); } }
 
-.section { padding: clamp(56px, 7vw, 104px) 0; }
-.section--tight { padding: clamp(40px, 5vw, 72px) 0; }
+.section { padding: clamp(48px, 5.2vw, 84px) 0; }
+.section--tight { padding: clamp(32px, 3.6vw, 56px) 0; }
 .section--grey { background: var(--bg-2); }
 .section--wood { background: var(--wood); }
 .section--ink { background: var(--ink); color: #c9cedb; }
@@ -88,7 +89,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 }
 .section--ink .eyebrow { color: #7f9ae0; }
 .lede { font-size: clamp(1.05rem, 1rem + .4vw, 1.22rem); color: var(--ink-2); max-width: 64ch; }
-.section-head { max-width: 760px; margin-bottom: clamp(32px, 4vw, 52px); }
+.section-head { max-width: 760px; margin-bottom: clamp(26px, 3vw, 40px); }
 .section-head--center { margin-inline: auto; text-align: center; }
 
 /* ------------------------------------------------------------------ buttons */
@@ -98,7 +99,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
   min-height: 48px; padding: 0 22px;
   font: 600 .975rem/1 var(--sans); letter-spacing: -.005em;
   color: var(--btn-fg); background: var(--btn-bg);
-  border: 1.5px solid var(--btn-bd); border-radius: var(--r-sm);
+  border: 1.5px solid var(--btn-bd); border-radius: var(--r-btn);
   cursor: pointer; text-decoration: none; white-space: nowrap;
   transition: transform .14s var(--ease), box-shadow .18s var(--ease), background-color .18s, color .18s, border-color .18s;
 }
@@ -147,7 +148,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 .nav__item { position: relative; }
 .nav__link {
   display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-  padding: 9px 12px; border-radius: var(--r-sm);
+  padding: 9px 12px; border-radius: var(--r-btn);
   font-size: .95rem; font-weight: 500; color: var(--ink);
   transition: color .15s, background-color .15s;
 }
@@ -184,7 +185,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 
 .burger {
   display: none; width: 46px; height: 46px; margin-left: auto;
-  background: none; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: none; border: 1px solid var(--line); border-radius: 14px;
   cursor: pointer; padding: 0;
   flex-direction: column; align-items: center; justify-content: center; gap: 5px;
 }
@@ -247,7 +248,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 .hero__pill b { font-weight: 600; color: #fff; }
 .hero__pill img { width: 26px; height: 26px; border-radius: 50%; background: #fff; padding: 2px; }
 
-.hero__facts { display: grid; gap: 1px; margin-top: 30px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r); overflow: hidden; }
+.hero__facts { display: grid; gap: 1px; margin-top: 30px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-lg); overflow: hidden; }
 @media (min-width: 560px) { .hero__facts { grid-template-columns: repeat(4, 1fr); } }
 .hero__fact { background: rgba(255,255,255,.055); padding: 17px 20px; }
 .hero__fact dt { font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; color: #94a0bd; margin-bottom: 5px; }
@@ -278,8 +279,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.15em; }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 @media (min-width: 980px) { .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid--4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.split { display: grid; gap: clamp(32px, 5vw, 64px); align-items: start; }
+.split { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
 @media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .split--text-wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.split--balance { align-items: center; }
 
 /* -------------------------------------------------------------------- cards */
 .card {
@@ -312,6 +314,19 @@ a.card:hover .card__more svg { transform: translateX(4px); }
   background: var(--blue-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 4.7 8.4 9.5 3.6' fill='none' stroke='%23173a8c' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 .ticks--2 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 11px 24px; }
+.ticks--3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px 28px; }
+/* the specifications band always runs the full row, so nothing sits beside a void */
+.specs-block { margin-top: clamp(28px, 3.2vw, 44px); }
+/* a diagram stands centred in its own band: symmetric space, never a void beside a column */
+.figure-band { margin: 0 auto; max-width: 780px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.figure-band img { width: 100%; height: auto; }
+/* a form that owns its row stays at a readable measure instead of stretching */
+.form-wide { max-width: 860px; }
+/* four door thumbnails in one row, so the column matches the text beside it */
+.thumb-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: start; }
+/* door-shaped thumbnails, so the row stands as tall as the text beside it */
+.thumb-row .card__media--tall img { aspect-ratio: 1 / 2.2; }
+@media (max-width: 520px) { .thumb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .section--ink .ticks li::before { background-color: rgba(255,255,255,.12); }
 
 /* spec table */
@@ -322,8 +337,22 @@ a.card:hover .card__more svg { transform: translateX(4px); }
 .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
 .spec-box { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 6px 24px; }
 
+/* specifications as a grid of label/value pairs: reflows to fill its row */
+.specs { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+@media (min-width: 760px) { .specs { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); } }
+/* at the tablet every list drops to two columns; a lone last cell widens to fill the row */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specs__row { grid-column: auto !important; }
+  .specs__row:last-child:nth-child(odd) { grid-column: span 2 !important; }
+}
+.specs__row { background: #fff; padding: 16px 20px; display: grid; gap: 3px; align-content: start; }
+.specs dt { font-size: .84rem; color: var(--ink-3); }
+.specs dd { margin: 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.section--grey .specs__row { background: #fff; }
+
 /* stat row */
-.stats { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.stats { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
 @media (min-width: 620px) { .stats { grid-template-columns: repeat(4, 1fr); } }
 .stat { background: #fff; padding: 24px 22px; }
 .stat__n { font-family: var(--serif); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 600; color: var(--blue); line-height: 1; letter-spacing: -.02em; }
@@ -457,7 +486,7 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 .form-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(22px, 3vw, 36px); box-shadow: var(--shadow-1); }
 
 /* ------------------------------------------------------------------ contact */
-.office { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+.office { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px; }
 .office__kind { font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
 .office address { font-style: normal; color: var(--ink-2); margin-bottom: 14px; }
 .office__rows { display: grid; gap: 7px; font-size: .96rem; }
@@ -480,7 +509,7 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 
 /* CTA band */
 .cta-band { background: var(--blue); color: #fff; }
-.cta-band__inner { display: grid; gap: 26px; align-items: center; padding: clamp(40px, 5vw, 68px) 0; }
+.cta-band__inner { display: grid; gap: 26px; align-items: center; padding: clamp(36px, 4.2vw, 60px) 0; }
 @media (min-width: 860px) { .cta-band__inner { grid-template-columns: minmax(0, 1fr) auto; } }
 .cta-band h2 { color: #fff; }
 .cta-band p { color: #c9d4f0; max-width: 56ch; margin-top: 10px; }
@@ -533,6 +562,127 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
   .reveal-on .reveal, .reveal-on .reveal.is-in { opacity: 1; transform: none; transition: none; }
   .btn:hover, a.card:hover, .cat-item:hover { transform: none; }
   .card__media img, .cat-item img, .gallery__item img { transition: none; }
+}
+
+/* =========================================================================
+   Mobile and tablet. The desktop rules above are the base; everything here
+   is about fitting the hand: shorter header, two-up catalogue, no dead
+   columns, no clipped bars, and nothing under 44px that must be tapped.
+   ========================================================================= */
+
+/* ---- a hero with no picture is one full-width column, never a dead half ---- */
+.phero__grid--solo { grid-template-columns: minmax(0, 1fr) !important; }
+.phero__grid--solo .lede { max-width: 70ch; }
+
+@media (max-width: 1080px) {
+  :root { --head-h: 64px; }
+  .site-head__bar { min-height: var(--head-h); gap: 12px; }
+  .burger { width: 44px; height: 44px; }
+}
+
+@media (max-width: 860px) {
+  /* the hero reads as one column, with its facts two-up so they stay on screen */
+  .hero__inner { padding: 30px 0 34px; }
+  .hero__pill { margin-bottom: 16px; font-size: .8rem; }
+  .hero h1 { max-width: none; }
+  .hero__lede { margin-top: 14px; }
+  .hero__actions { margin-top: 22px; gap: 10px; }
+  .hero__actions .btn { flex: 1 1 auto; }
+  .hero__facts { grid-template-columns: 1fr 1fr; margin-top: 24px; }
+  .hero__fact { padding: 14px 16px; }
+  .hero__fact dt { font-size: .7rem; }
+  .hero__fact dd { font-size: 1.05rem; }
+  .hero__shot figcaption { left: 10px; bottom: 10px; font-size: .74rem; padding: 6px 11px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .section { padding: 38px 0; }
+  .section--tight { padding: 26px 0; }
+  .section-head { margin-bottom: 26px; }
+  .eyebrow { margin-bottom: 10px; }
+
+  /* full-width actions read better than two half buttons on a phone */
+  .hero__actions, .phero__actions, .cta-band__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn, .phero__actions .btn, .cta-band__actions .btn { width: 100%; }
+
+  .phero__inner { padding: 20px 0 28px; }
+  .crumbs { margin-bottom: 14px; font-size: .82rem; }
+  .phero__brand { margin-bottom: 14px; }
+
+  /* a spec row stacks: the label above its value, both full width */
+  .spec-box { padding: 4px 18px; }
+  .spec th, .spec td { display: block; width: auto; padding: 0; }
+  .spec th { padding-top: 14px; font-size: .84rem; }
+  .spec td { padding-bottom: 14px; border-bottom: 0; }
+  .spec tr { display: block; border-bottom: 1px solid var(--line); }
+  .spec tr:last-child { border-bottom: 0; }
+  .spec thead { display: none; }
+
+  .office { padding: 20px; }
+  .form-card { padding: 20px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 18px 16px; }
+  .brands__item { padding: 20px; }
+  .card__body { padding: 16px 18px 18px; }
+
+  .site-foot__legal { gap: 8px 18px; }
+  .site-foot__social { margin-left: 0 !important; }
+  /* footer links get room to be tapped apart */
+  .site-foot__col ul { gap: 12px; }
+  .site-foot__col a { display: inline-block; padding: 3px 0; }
+}
+
+/* ---------------------------------------------------- the catalogue on a phone */
+@media (max-width: 860px) {
+  .cat-bar { padding: 10px 0; }
+  .cat-bar__inner { gap: 10px; }
+  /* chips run in one row that scrolls sideways, so they never eat three lines */
+  .chips {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-inline: -20px; padding-inline: 20px;   /* .wrap's own side padding */
+    -webkit-overflow-scrolling: touch;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .cat-search { margin-left: 0; width: 100%; order: 3; }
+  .cat-search input { width: 100%; }
+  .cat-count { order: 2; margin: 0; }
+}
+
+@media (max-width: 640px) {
+  .chips { margin-inline: -16px; padding-inline: 16px; }   /* .wrap narrows to 16px here */
+  /* two designs across, and a shorter crop so a thumb reaches more of them */
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cat-item img { aspect-ratio: 1 / 1.75; }
+  .cat-item__foot { padding: 8px 10px 9px; }
+  .cat-item__code { font-size: .82rem; }
+  .cat-item__series { font-size: .64rem; }
+  /* on touch there is no hover, so the add control is always there and tappable */
+  .cat-add { opacity: 1; transform: none; width: 40px; height: 40px; top: 6px; right: 6px; }
+}
+@media (hover: none) {
+  .cat-add { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------ the shortlist tray */
+@media (max-width: 640px) {
+  .tray {
+    left: 12px; right: 12px; translate: none; width: auto; bottom: 12px;
+    padding: 10px 10px 10px 16px; gap: 10px; border-radius: 100px;
+    transform: translateY(140%);
+  }
+  .tray.is-up { transform: none; }
+  .tray__codes { display: none; }       /* the count and the action are what matter here */
+  .tray__n { font-size: .92rem; }
+  .tray .btn { min-height: 40px; padding: 0 16px; font-size: .9rem; }
+  .tray__clear { padding: 6px 2px; }
+  .to-top { display: none; }            /* the tray owns the bottom-right on a phone */
+}
+
+/* a page with the tray keeps clear of it */
+@media (max-width: 640px) {
+  body:has(.tray.is-up) .site-foot__legal { padding-bottom: 76px; }
 }
 
 .prose p { max-width: 68ch; }

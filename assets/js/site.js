@@ -263,7 +263,8 @@
   $$('form[data-validate]').forEach(function (form) {
     var status = $('.form__status', form);
     form.setAttribute('novalidate', '');
-    form.addEventListener('submit', function (e) {
+
+    function validate() {
       var bad = null;
       $$('[required]', form).forEach(function (el) {
         var err = document.getElementById(el.id + '-err');
@@ -274,37 +275,77 @@
         if (err) err.hidden = ok;
         if (!ok && !bad) bad = el;
       });
+      return bad;
+    }
+
+    function mailtoFallback() {
+      var get = function (id) { var el = $('#' + id, form); return el ? el.value.trim() : ''; };
+      var lines = [
+        'Name: ' + get('f-name'),
+        'Firm: ' + get('f-firm'),
+        'Phone: ' + get('f-phone'),
+        'Email: ' + get('f-email'),
+        'City / region: ' + get('f-city'),
+        'Product: ' + get('f-product'),
+        'Quantity: ' + get('f-qty'),
+        '',
+        get('f-message'),
+      ].filter(function (l) { return l !== null; });
+      var subject = (form.dataset.subject || 'Website enquiry') + ' — ' + (get('f-name') || 'new enquiry');
+      location.href = 'mailto:' + form.dataset.to +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      if (status) {
+        status.dataset.state = 'ok';
+        status.textContent = 'Opening your email app with the enquiry ready to send. If nothing opens, call +91 98795 33612.';
+      }
+    }
+
+    function submitViaPHP(endpoint) {
+      var btn = $('[type=submit]', form);
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (status) { status.dataset.state = ''; status.textContent = ''; }
+      var data = new FormData(form);
+      data.append('_subject', form.dataset.subject || 'Website enquiry');
+      data.append('_type', form.dataset.formType || 'enquiry');
+      fetch(endpoint, { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+          if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || 'Send enquiry'; }
+          if (json.ok) {
+            form.reset();
+            if (status) { status.dataset.state = 'ok'; status.textContent = json.message || 'Thank you — we will be in touch within 24 hours.'; }
+          } else {
+            if (status) { status.dataset.state = 'err'; status.textContent = json.message || 'Something went wrong. Please call +91 98795 33612.'; }
+          }
+        })
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || 'Send enquiry'; }
+          // PHP unavailable (static host) — fall back to mailto
+          mailtoFallback();
+        });
+    }
+
+    // Store original button label for reset after PHP post
+    var submitBtn = $('[type=submit]', form);
+    if (submitBtn) submitBtn.setAttribute('data-label', submitBtn.textContent);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = validate();
       if (bad) {
-        e.preventDefault();
         if (status) { status.dataset.state = 'err'; status.textContent = 'Please check the highlighted fields.'; }
         bad.focus();
         return;
       }
-      // No server on a static host: hand the enquiry to the company's own mailbox.
-      if (form.dataset.validate === 'mailto') {
-        e.preventDefault();
-        var get = function (id) { var el = $('#' + id, form); return el ? el.value.trim() : ''; };
-        var lines = [
-          'Name: ' + get('f-name'),
-          'Firm: ' + get('f-firm'),
-          'Phone: ' + get('f-phone'),
-          'Email: ' + get('f-email'),
-          'City / region: ' + get('f-city'),
-          'Product: ' + get('f-product'),
-          'Quantity: ' + get('f-qty'),
-          '',
-          get('f-message'),
-        ].filter(function (l) { return l !== null; });
-        var subject = (form.dataset.subject || 'Website enquiry') + ' — ' + (get('f-name') || 'new enquiry');
-        location.href = 'mailto:' + form.dataset.to +
-          '?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(lines.join('\n'));
-        if (status) {
-          status.dataset.state = 'ok';
-          status.textContent = 'Opening your email app with the enquiry ready to send. If nothing opens, call +91 98795 33612.';
-        }
+      var endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        submitViaPHP(endpoint);
+      } else {
+        mailtoFallback();
       }
     });
+
     // clear an error as soon as the visitor fixes the field
     $$('[required]', form).forEach(function (el) {
       el.addEventListener('blur', function () {

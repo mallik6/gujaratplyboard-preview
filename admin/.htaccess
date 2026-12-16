@@ -1,0 +1,23 @@
+# Protect the admin directory
+Options -Indexes
+ErrorDocument 403 /admin/login.php
+
+# Redirect naked /admin to /admin/index.php
+DirectoryIndex index.php
+
+# Allow PHP to run
+<FilesMatch "\.php$">
+    <IfModule mod_php7.c>
+        php_flag engine on
+    </IfModule>
+    <IfModule mod_php8.c>
+        php_flag engine on
+    </IfModule>
+</FilesMatch>
+
+# Block direct access to includes/ and data/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^data/ - [F,L]
+</IfModule>

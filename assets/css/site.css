@@ -540,6 +540,26 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 .site-foot__brands { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
 .site-foot__brands img { height: 34px; width: auto; filter: brightness(0) invert(1); opacity: .62; transition: opacity .2s; }
 .site-foot__brands img:hover { opacity: 1; }
+
+/* social links — icon + label chips, visually loud enough to be found */
+.site-foot__social-wrap {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+}
+.site-foot__social-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 100px;
+  background: rgba(255,255,255,.10); color: #e2e6ed;
+  font-size: .84rem; font-weight: 500; text-decoration: none;
+  transition: background .2s, color .2s, transform .15s;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.site-foot__social-link:hover {
+  background: rgba(255,255,255,.20); color: #fff;
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.28);
+}
+.site-foot__social-link svg { flex: none; opacity: .9; }
+
 .site-foot__cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
 .site-foot__col h3 { font-size: .82rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
 .site-foot__h3-gap { margin-top: 24px; }
@@ -551,15 +571,19 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 }
 .site-foot__legal p { margin: 0; }
 .site-foot__hours { color: #7d8699; }
-.site-foot__social { margin-left: auto !important; display: flex; gap: 16px; }
-/* the maker's line: the quietest thing in the footer, and the last */
+/* the maker's credit — centred, h5-weight */
 .site-foot__credit {
   padding: 14px 0 22px; border-top: 1px solid rgba(255,255,255,.07);
-  font-size: .82rem; color: #7d8699;
+  text-align: center; font-size: 1rem; font-weight: 500; color: #a7b0c0;
 }
 .site-foot__credit p { margin: 0; }
-.site-foot__credit a { color: #a7b0c0; border-bottom: 1px solid rgba(255,255,255,.22); transition: color .2s, border-color .2s; }
-.site-foot__credit a:hover { color: #fff; border-bottom-color: #fff; }
+.site-foot__credit a {
+  color: #c8d0de; font-weight: 600;
+  text-decoration: underline; text-decoration-color: rgba(255,255,255,.3);
+  text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.site-foot__credit a:hover { color: #fff; text-decoration-color: #fff; }
 
 /* ------------------------------------------------------------ scroll reveal
    Scoped to .reveal-on, which site.js adds only once the observer is armed, so a
@@ -635,7 +659,7 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
   .card__body { padding: 16px 18px 18px; }
 
   .site-foot__legal { gap: 8px 18px; }
-  .site-foot__social { margin-left: 0 !important; }
+  .site-foot__social-wrap { gap: 8px; }
   /* footer links get room to be tapped apart */
   .site-foot__col ul { gap: 12px; }
   .site-foot__col a { display: inline-block; padding: 3px 0; }

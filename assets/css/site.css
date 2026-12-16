@@ -547,11 +547,19 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 .site-foot__col--contact address { font-style: normal; line-height: 1.65; margin-bottom: 10px; }
 .site-foot__legal {
   display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center;
-  padding: 22px 0 28px; border-top: 1px solid rgba(255,255,255,.1); font-size: .88rem;
+  padding: 22px 0 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: .88rem;
 }
 .site-foot__legal p { margin: 0; }
 .site-foot__hours { color: #7d8699; }
 .site-foot__social { margin-left: auto !important; display: flex; gap: 16px; }
+/* the maker's line: the quietest thing in the footer, and the last */
+.site-foot__credit {
+  padding: 14px 0 22px; border-top: 1px solid rgba(255,255,255,.07);
+  font-size: .82rem; color: #7d8699;
+}
+.site-foot__credit p { margin: 0; }
+.site-foot__credit a { color: #a7b0c0; border-bottom: 1px solid rgba(255,255,255,.22); transition: color .2s, border-color .2s; }
+.site-foot__credit a:hover { color: #fff; border-bottom-color: #fff; }
 
 /* ------------------------------------------------------------ scroll reveal
    Scoped to .reveal-on, which site.js adds only once the observer is armed, so a
@@ -682,7 +690,7 @@ a.brands__item:hover { text-decoration: none; background: var(--bg-2); }
 
 /* a page with the tray keeps clear of it */
 @media (max-width: 640px) {
-  body:has(.tray.is-up) .site-foot__legal { padding-bottom: 76px; }
+  body:has(.tray.is-up) .site-foot__credit { padding-bottom: 76px; }
 }
 
 .prose p { max-width: 68ch; }
